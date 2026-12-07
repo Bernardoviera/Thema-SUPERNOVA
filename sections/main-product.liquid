@@ -84,9 +84,33 @@
                           {%- if c2 == blank -%}{%- assign c2 = cparts[1] | strip | downcase -%}{%- endif -%}
                           {%- capture swatch_style -%}background:linear-gradient(135deg,{{ c1 }} 0 50%,{{ c2 }} 50% 100%);{%- endcapture -%}
                         {%- else -%}
+                          {%- comment -%} "Cor aleatória/surpresa/sortida/variada": bolinha dividida com todas as outras cores do produto. {%- endcomment -%}
+                          {%- assign vlow = value | downcase -%}
+                          {%- assign mix_css = '' -%}
+                          {%- if vlow contains 'aleat' or vlow contains 'surpresa' or vlow contains 'sortid' or vlow contains 'variad' or vlow contains 'random' -%}
+                            {%- assign mix_list = '' -%}
+                            {%- for other in option.values -%}
+                              {%- if other != value -%}
+                                {%- capture ohex -%}{%- render 'sn-color', name: other -%}{%- endcapture -%}
+                                {%- assign ohex = ohex | strip -%}
+                                {%- if ohex == '' -%}
+                                  {%- capture ohex -%}{%- render 'cq-color', name: other -%}{%- endcapture -%}
+                                  {%- assign ohex = ohex | strip -%}
+                                {%- endif -%}
+                                {%- if ohex != '' -%}{%- assign mix_list = mix_list | append: ohex | append: ',' -%}{%- endif -%}
+                              {%- endif -%}
+                            {%- endfor -%}
+                            {%- assign mix_hexes = mix_list | split: ',' -%}
+                            {%- if mix_hexes.size > 1 -%}
+                              {%- assign mix_n = mix_hexes.size -%}
+                              {%- capture mix_css -%}background:conic-gradient({%- for h in mix_hexes -%}{%- assign a0 = forloop.index0 | times: 100.0 | divided_by: mix_n | round: 2 -%}{%- assign a1 = forloop.index | times: 100.0 | divided_by: mix_n | round: 2 -%}{{ h }} {{ a0 }}% {{ a1 }}%{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%});{%- endcapture -%}
+                            {%- endif -%}
+                          {%- endif -%}
                           {%- capture chex -%}{%- render 'sn-color', name: value -%}{%- endcapture -%}
                           {%- assign chex = chex | strip -%}
-                          {%- if chex != blank -%}
+                          {%- if mix_css != '' -%}
+                            {%- assign swatch_style = mix_css -%}
+                          {%- elsif chex != blank -%}
                             {%- capture swatch_style -%}background-color:{{ chex }};{%- endcapture -%}
                           {%- else -%}
                             {%- comment -%} Not a known colour (e.g. a print) → use that variant's image. {%- endcomment -%}

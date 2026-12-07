@@ -1,0 +1,11 @@
+{%- comment -%}
+  Converte o nome de uma cor em hexadecimal (vazio se não conhecer).
+  Uso: {%- capture hex -%}{%- render 'cq-color', name: 'Azul Claro' -%}{%- endcapture -%}
+  Normaliza: minúsculas, sem espaços/hífens ("Azul Claro" == "azul-claro" == "azulclaro").
+{%- endcomment -%}
+{%- assign n = name | strip | downcase | replace: ' ', '' | replace: '-', '' | replace: '_', '' -%}
+{%- assign map = 'preto:#111111,preta:#111111,branco:#ffffff,branca:#ffffff,offwhite:#f5f1e8,creme:#f3ead3,marfim:#fffdf0,bege:#e8d8b9,nude:#e3bc9a,caramelo:#c19a6b,areia:#c2b280,marrom:#6b4423,chocolate:#4e342e,café:#6f4e37,cafe:#6f4e37,cinza:#808080,cinzaclaro:#c8c8c8,cinzaescuro:#4a4a4a,grafite:#36454f,chumbo:#5a6470,prata:#c0c0c0,prateado:#c0c0c0,azulmarinho:#1f2a44,marinho:#1f2a44,azul:#2b50aa,azulroyal:#2740c4,azulescuro:#1f3a7a,azulclaro:#7db9e8,azulbebê:#bcd4e6,azulbebe:#bcd4e6,celeste:#7db9e8,jeans:#3b5a86,turquesa:#30d5c8,tiffany:#81d8d0,ciano:#00bcd4,verdeágua:#2bb6a0,verdeagua:#2bb6a0,verde:#2e7d32,verdeescuro:#1f4d2e,verdeclaro:#7bc96f,verdemusgo:#4b5320,verdeoliva:#708238,oliva:#708238,menta:#9fe2bf,verdelimão:#9acd32,verdelimao:#9acd32,amarelo:#f4c430,amarela:#f4c430,mostarda:#d4a017,dourado:#d4af37,dourada:#d4af37,ouro:#d4af37,laranja:#e8772e,coral:#ff7f50,salmão:#fa8072,salmao:#fa8072,pêssego:#ffcba4,pessego:#ffcba4,terracota:#c45c3a,vermelho:#d12631,vermelha:#d12631,vinho:#722f37,bordô:#6d071a,bordo:#6d071a,rosa:#ff6fa5,rosaclaro:#f7c5d8,rosabebê:#f7c5d8,rosabebe:#f7c5d8,rosachoque:#ff1493,pink:#ff4d94,fúcsia:#c724b1,fucsia:#c724b1,magenta:#c724b1,roxo:#6a0dad,roxa:#6a0dad,lilás:#c8a2c8,lilas:#c8a2c8,lavanda:#b497bd,violeta:#7f3fbf,uva:#6c2a52,black:#111111,white:#ffffff,cream:#f3ead3,beige:#e8d8b9,brown:#6b4423,grey:#808080,gray:#808080,silver:#c0c0c0,navy:#1f2a44,blue:#2b50aa,lightblue:#9ec9e8,teal:#008080,green:#2e7d32,mint:#9fe2bf,yellow:#f4c430,gold:#d4af37,orange:#e8772e,red:#d12631,wine:#722f37,pink:#ff6fa5,purple:#6a0dad,lilac:#c8a2c8,multicolorido:#9b59b6,colorido:#9b59b6,multicolor:#9b59b6' | split: ',' -%}
+{%- for pair in map -%}
+  {%- assign kv = pair | split: ':' -%}
+  {%- if kv[0] == n -%}{{ kv[1] }}{%- break -%}{%- endif -%}
+{%- endfor -%}
